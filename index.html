@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Georgia, serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+.page{display:none;min-height:100vh;padding:40px}
+.page.active{display:block}
+button{
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:1.1em;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.1)}
+
+.letter{
+  background:rgba(255,255,255,0.2);
+  padding:30px;
+  border-radius:20px;
+  max-width:900px;
+  margin:auto;
+}
+
+#no{position:absolute}
+
+.photos{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.photos img{
+  width:250px;
+  max-width:80vw;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.confetti{
+  position:fixed;
+  width:10px;height:10px;
+  top:-10px;
+  animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>💌 Start</h1>
+  <div class="letter">
+    <p>
+      I made this little website on my own just for you.
+      Since we can’t meet today, this is my way of expressing my love
+      and showing you how special you are to me.
+      Every bit of this comes straight from my heart 💖
+    </p>
+    <button onclick="next()">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>Will you be my Valentine? 💘</h1>
+  <div style="position:relative;height:200px">
+    <button onclick="next()">YES 💖</button>
+    <button id="no">NO 🙄</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>YAYAYAYYY 💖💋</h1>
+  <p>
+    I LOVE YOUU SOO MUCH MY HUBBY, MY LOVE, MY SWEETHEART 🤗😘  
+    NOW YOU’VE BEEN GIVEN A CHANCE TO STAY WITH ME FOREVER  
+    AND YOU JUST WON A LOTTERY 😭💖
+  </p>
+  <button onclick="confetti();next()">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="letter">
+    <p>
+      MY DEAR LOVE, YOU'RE LITERALLY THE SWEETEST PERSON I KNOW AND THE BEST GUY IVE EVER MET.
+      IN MY EYES, YOURE PERFECT AND I GENUINELY LOVE YOU SO MUCH.
+      YOU MAKE ME FEEL SAFE, LOVED AND UNDERSTAND ME LIKE NO ONE ELSE EVER COULD.
+      ITS BEEN 4 MONTHS OF US BEING TOGETHER AND WE'VE SHARED BEAUTIFUL AND SWEET MOMENTS
+      AND MEMORIES WITH EACH OTHER. IM GENUINELY MISSIN YOU A LOT BUT KOI NAHI ABHI PADHTE
+      HAI AND MARCH MAI DATE PR CHALENGEEE WOHOOOOO.
+      YOU HAVE BEAUTIFUL KIND EYES, A BEAUTIFUL SMILE AND THE SWEETEST HEART.
+      MAI DEEWANI HU UNN AANKHO AUR SMILE KI.
+      ITNE PYAARE HO AAP KI PURE TIME AAPKO EKDM PKDKE RKHNE KA MN KRTA HAI.
+      I JUST HOPE THAT OUR BOND STAYS THE SAME FOREVER AND ONE DAY WE END UP MARRYING
+      EACH OTHERR AND MAKE MANY MANY MORE SWEET MEMORIES.
+      I LOVEEE YOUUU SOOO SOOO MUCHH.
+      THIS IS MY FIRST VALENTINES WITH SOMEONE.
+      MWAAAH MWAAH 😘😘
+      HAPPY VALENTINES DAY MY LOVE!
+    </p>
+    <button onclick="next()">Next</button>
+  </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page">
+  <h1>I LOVEE YOUU SOO MUCH MYAAR JAAN 💖💋</h1>
+
+  <div class="photos">
+    <img src="us1.jpg">
+    <img src="us2.jpg">
+  </div>
+</div>
+
+<script>
+let i=0;
+let pages=document.querySelectorAll('.page');
+
+function next(){
+  pages[i].classList.remove('active');
+  i++;
+  pages[i].classList.add('active');
+}
+
+document.getElementById('no').onmouseover=()=>{
+  no.style.left=Math.random()*80+'%';
+  no.style.top=Math.random()*80+'%';
+};
+
+function confetti(){
+  for(let i=0;i<100;i++){
+    let c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
